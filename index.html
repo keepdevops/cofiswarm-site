@@ -81,7 +81,7 @@
       position: relative;
       padding: var(--sp-6) var(--sp-3);
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1fr;
       align-items: center;
       gap: var(--sp-5);
       text-align: left;
@@ -126,7 +126,7 @@
       max-width: 46ch;
     }
 
-    .cta-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+    .cta-row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
 
     .btn {
       font-family: var(--serif);
@@ -174,31 +174,38 @@
     }
 
     /* hero art */
-    .hero-art {
-      position: relative;
-      text-align: center;
+    .topnav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--sp-1) var(--sp-3);
+      background: rgba(5, 8, 10, 0.82);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-soft);
     }
-    .hero-art .ring {
-      position: absolute;
-      inset: -8% -8%;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      opacity: 0.5;
-    }
-    .hero-art .ring.two { inset: 6% 6%; border-color: rgba(0,204,255,0.25); }
-    .hero-art img {
-      position: relative;
-      width: min(360px, 90%);
-      border-radius: 6px;
-      box-shadow: 0 30px 80px -30px rgba(0, 204, 255, 0.45);
+    .topnav .brand { line-height: 0; }
+    .topnav .brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 8px;
       background: #fff;
+      box-shadow: 0 6px 18px -6px rgba(0, 204, 255, 0.45);
     }
-    .hero-art figcaption {
-      margin-top: var(--sp-2);
-      font-style: italic;
+    .topnav .menu {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+    .topnav .menu a {
       color: var(--ink-dim);
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
+    .topnav .menu a:hover { color: var(--cyan); text-decoration: none; }
+    #about, #contact { scroll-margin-top: 72px; }
 
     /* ---------- Stat strip ---------- */
     .stats {
@@ -231,6 +238,116 @@
 
     /* ---------- Features ---------- */
     section { padding: var(--sp-6) 0; }
+
+    /* Demo / GIF placeholders */
+    .demo .section-head { margin-bottom: var(--sp-4); }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-3);
+    }
+    .demo-grid.single { grid-template-columns: 1fr; max-width: 880px; margin: 0 auto; }
+    .demo-item { margin: 0; }
+    .demo-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(45deg, var(--bg-card) 0 12px, var(--bg-panel) 12px 24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 30px 80px -40px rgba(0, 204, 255, 0.35);
+    }
+    .demo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .demo-frame .ph-label {
+      color: var(--ink-dim);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: var(--sp-2);
+    }
+    .demo-item figcaption {
+      margin-top: var(--sp-2);
+      text-align: center;
+      color: var(--ink-dim);
+      font-size: 0.95rem;
+    }
+
+    .mission { border-bottom: 1px solid var(--line-soft); }
+    .mission .wrap { max-width: 760px; text-align: center; }
+    .mission .eyebrow { justify-content: center; display: inline-block; }
+    .mission h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: var(--sp-1) 0 var(--sp-3);
+      font-weight: 700;
+    }
+    .mission p {
+      color: var(--ink-dim);
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin: 0 auto;
+    }
+
+    .about .wrap { max-width: 760px; }
+    .about .lede-copy {
+      text-align: center;
+      color: var(--ink-dim);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin: 0 auto var(--sp-5);
+    }
+    .about .founder {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .about .founder .name {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 var(--sp-1);
+    }
+    .about .founder .role {
+      color: var(--cyan);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 var(--sp-2);
+    }
+    .about .founder p.bio {
+      color: var(--ink-dim);
+      line-height: 1.7;
+      margin: 0 0 var(--sp-2);
+    }
+    .about .founder p.bio:last-child { margin-bottom: 0; }
+    .about .founder p.bio a { color: var(--cyan); }
+
+    .projects { border-top: 1px solid var(--line-soft); }
+    .project-card {
+      max-width: 640px;
+      margin: 0 auto;
+      display: block;
+      color: inherit;
+    }
+    .project-card:hover { text-decoration: none; transform: translateY(-2px); }
+    .project-card { transition: transform 0.12s ease, border-color 0.12s ease; }
+    .project-card:hover { border-color: var(--cyan); }
+    .project-card .ptag {
+      color: var(--cyan);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 var(--sp-1);
+    }
+    .project-card h3 { margin: 0 0 var(--sp-1); }
+    .project-card p { color: var(--ink-dim); line-height: 1.6; margin: 0 0 var(--sp-2); }
+    .project-card .visit {
+      font-family: var(--serif);
+      color: var(--cyan);
+      font-size: 0.95rem;
+    }
     .section-head {
       text-align: center;
       margin-bottom: var(--sp-5);
@@ -294,6 +411,29 @@
     }
     .mode .desc { color: var(--ink-dim); font-size: 0.95rem; margin-top: 6px; }
 
+    .contact { border-top: 1px solid var(--line-soft); }
+    .contact .wrap { max-width: 760px; text-align: center; }
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--sp-3);
+      margin-top: var(--sp-3);
+    }
+    .contact-item {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 4px;
+      padding: var(--sp-2) var(--sp-3);
+      min-width: 240px;
+    }
+    .contact-item .who {
+      font-family: var(--serif);
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .contact-item a { font-size: 1.05rem; }
+
     /* ---------- Footer ---------- */
     footer {
       text-align: center;
@@ -307,15 +447,28 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 860px) {
       .hero-inner { grid-template-columns: 1fr; gap: var(--sp-4); padding: var(--sp-5) var(--sp-3); }
-      .hero-art { order: -1; }
       .stats-inner { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(3) { border-left: 0; }
       .grid { grid-template-columns: 1fr; }
       .mode-row { grid-template-columns: repeat(2, 1fr); }
+      .demo-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <a class="brand" href="#" aria-label="Coficube — the cube that powers the swarm">
+      <img src="coficube.png" alt="Coficube logo" />
+    </a>
+    <div class="menu">
+      <a href="https://www.finetuneinterview.com">FineTune Interview</a>
+      <a href="https://www.cofiswarm.com">Cofiswarm</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
   <!-- HERO -->
   <header class="hero">
@@ -323,21 +476,14 @@
       <div class="hero-copy">
         <p class="eyebrow">Local-first · No cloud · No API keys</p>
         <h1 class="title">Cofi<span class="accent">swarm</span></h1>
-        <p class="tagline">A thirteen-agent coding swarm that lives entirely on your own machine.</p>
-        <p class="lede">
-          Dispatch a single prompt to specialized agents architect, programmer,
-          security, reviewer and more  orchestrated across four modes against local
-          inference servers (llama.cpp · MLX · vLLM). Privacy-first, air-gappable,
-          and instant.
-        </p>
-      </div>
+        <p class="tagline">A thirteen-agent coding swarm that runs entirely on your own machine.</p>
 
-      <figure class="hero-art">
-        <span class="ring"></span>
-        <span class="ring two"></span>
-        <img src="coficube.png" alt="Coficube — a cube-shaped coffee mug filled with black coffee" />
-        <figcaption>Coficube · the cube that powers the swarm</figcaption>
-      </figure>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="https://www.finetuneinterview.com">FineTune Interview</a>
+          <a class="btn btn-primary" href="https://www.cofiswarm.com">Cofiswarm</a>
+          <!-- Add other website links below -->
+        </div>
+      </div>
 
     </div>
   </header>
@@ -351,6 +497,54 @@
       <div class="stat"><div class="num">0</div><div class="lab">Cloud Calls</div></div>
     </div>
   </div>
+
+  <!-- DEMO -->
+  <section class="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">See it run</p>
+        <h2>Cofiswarm in action</h2>
+        <p>Thirteen agents, four orchestration modes, zero cloud calls — all on-device.</p>
+      </div>
+
+      <div class="demo-grid">
+        <!-- DEMO GIF 1 — replace src with actual GIF/MP4 (e.g. coficube-broadcast.gif) -->
+        <figure class="demo-item">
+          <div class="demo-frame">
+            <!-- <img src="demo-broadcast.gif" alt="Cofiswarm broadcasting a prompt to 13 agents"> -->
+            <span class="ph-label">Agent Swarm in Action<br>(drop GIF/MP4 here)</span>
+          </div>
+          <figcaption>Broadcast mode · real-time agent collaboration · local MLX inference</figcaption>
+        </figure>
+
+        <!-- DEMO GIF 2 — replace src with actual GIF/MP4 (e.g. coficube-metrics.gif) -->
+        <figure class="demo-item">
+          <div class="demo-frame">
+            <!-- <img src="demo-metrics.gif" alt="Live metrics dashboard with KV-cache and memory gauges"> -->
+            <span class="ph-label">Live Metrics Dashboard<br>(drop GIF/MP4 here)</span>
+          </div>
+          <figcaption>KV-cache pressure · unified-memory gauges · per-port MLX telemetry</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission">
+    <div class="wrap">
+      <p class="eyebrow">Our mission</p>
+      <h2>Powerful AI, owned by you</h2>
+      <p>
+        Coficube builds local-first AI tools that put serious capability back in
+        the hands of the people who use it. We believe your code, your data and
+        your models should never have to leave your machine to be useful. No cloud
+        lock-in, no API keys, no telemetry — just fast, private, air-gappable
+        intelligence that runs on the hardware you already own. Cofiswarm is our
+        first step: a thirteen-agent coding swarm that proves you don't need the
+        cloud to ship great software.
+      </p>
+    </div>
+  </section>
 
   <!-- FEATURES -->
   <section>
@@ -407,6 +601,105 @@
         <div class="mode"><div class="name">Pipeline</div><div class="desc">Sequential chain; each agent builds on the last.</div></div>
         <div class="mode"><div class="name">Cascade</div><div class="desc">Mixture-of-agents reduced by a synthesizer.</div></div>
         <div class="mode"><div class="name">Router</div><div class="desc">A classifier picks the right agents by live load.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About Coficube</p>
+        <h2>Built by people who'd rather own their tools</h2>
+        <p>A founder-led LLC — local-first by conviction, not by trend.</p>
+      </div>
+
+      <p class="lede-copy">
+        Coficube is a founder-led AI company building local-first software that keeps
+        your code, data, and models on your own machine. We started Coficube because the
+        most powerful AI tooling shouldn't require handing your work to someone else's
+        cloud. Cofiswarm — our thirteen-agent coding swarm — is the first of those tools.
+        Coficube is an LLC founded by a three-person team.
+      </p>
+
+      <div class="founder card">
+        <p class="name">Marcus Dominguez-Kuhne</p>
+        <p class="role">Founder &amp; CEO</p>
+        <p class="bio">
+          Marcus leads Coficube with the conviction that the most powerful AI tools
+          should run locally on your own hardware — keeping your code, data, and models
+          fully under your control. A machine learning engineer and researcher, he earned
+          his B.S. in Computer Science from Caltech with a focus on Machine Learning,
+          where he conducted research in computer vision and robotics across the CAST and
+          Vision labs and co-authored work on learning-based robotic manipulation (IROS
+          2020). He later began a Ph.D. in Computer Science at USC (machine learning &amp;
+          robotics) and conducted research at Stanford's Multi-Robot Systems Lab on
+          risk-aware control using vision-language models.
+        </p>
+        <p class="bio">
+          In industry, Marcus served as Founding Engineer (#1 employee) at SynthAI
+          (Y Combinator), leading applied research and engineering for multi-stage LLM
+          agents. He also worked as a Data Scientist &amp; Software Engineer at Amazon
+          Fire TV, building ML models for large-scale recommendation systems. He created
+          <a href="https://www.finetuneinterview.com">finetuneinterview.com</a>, a
+          rigorous math-first learning platform for developers mastering Machine Learning,
+          AI Agents, and Software Architecture — covering foundational topics essential
+          for deep technical interviews.
+        </p>
+        <p class="bio">
+          These experiences underscored the limitations of cloud-only systems (security,
+          latency, cost, and sovereignty), driving him to found Coficube and build
+          Cofiswarm — our 13-agent local-first coding swarm that delivers production-grade
+          AI capability entirely on-device.
+        </p>
+      </div>
+
+      <!-- TODO: add founder profiles for the other two owners here -->
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Also from the team</p>
+        <h2>FineTune Interview</h2>
+        <p>Exploring Machine Learning, AI Agents, and Software Architecture.</p>
+      </div>
+
+      <a class="project-card card" href="https://www.finetuneinterview.com">
+        <p class="ptag">Learning platform</p>
+        <h3>Master the foundations, not just the answers</h3>
+        <p>
+          A rigorous, math-first platform for developers preparing for the deepest end of
+          AI/ML technical interviews. Build real understanding through <strong>Train</strong>
+          tutorials and <strong>Test</strong> practice — covering everything from Banach
+          spaces and normalization (LayerNorm, BatchNorm, RMSNorm) to tokenization,
+          embeddings, AI agents, and software architecture. Subscription-based, billed
+          securely through Stripe.
+        </p>
+        <span class="visit">Visit finetuneinterview.com →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Contact</h2>
+        <p>Questions, partnerships, or press — reach the team directly.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <p class="who">Marcus Dominguez-Kuhne</p>
+          <a href="mailto:marcus@coficube.com">marcus@coficube.com</a>
+        </div>
+        <div class="contact-item">
+          <p class="who">Bret</p>
+          <a href="mailto:bret@coficube.com">bret@coficube.com</a>
+        </div>
       </div>
     </div>
   </section>
